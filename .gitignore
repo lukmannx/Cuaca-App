@@ -4,7 +4,4 @@ bin/
 obj/
 *.layout
 *.depend
-bin/
-obj/
-*.layout
-*.depend
+PANDUAN_BELAJAR.txt
