@@ -1,0 +1,10 @@
+cuaca_app.exe
+persyaratan/
+bin/
+obj/
+*.layout
+*.depend
+bin/
+obj/
+*.layout
+*.depend
