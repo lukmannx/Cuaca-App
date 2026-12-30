@@ -16,7 +16,7 @@ string toLowerStr(string teks) {
     return teks;
 }
 
-// Membuat node Parent (Kota) baru di heap
+// Membuat node Parent (Kota) baru
 adrKota alokasiKota(string namaKota, string provinsi) {
     adrKota P = new Kota;
     P->namaKota = namaKota;
@@ -108,7 +108,6 @@ bool tambahDataCuaca(ListKota &L, string namaKota, string tanggal, string kondis
     return true;
 }
 
-// Menghapus seluruh node Child milik sebuah Kota untuk mencegah memory leak
 void hapusSemuaChild(adrKota K) {
     if (K == nullptr) {
         return;
@@ -141,13 +140,12 @@ bool hapusKota(ListKota &L, string namaKota) {
         return false; // Kota tidak ditemukan
     }
 
-    // Wajib hapus semua child terlebih dahulu sebelum menghapus parent
     hapusSemuaChild(P);
 
     if (prev == nullptr) {
-        L.first = P->next; // Node yang dihapus berada di awal list
+        L.first = P->next;
     } else {
-        prev->next = P->next; // Node berada di tengah atau akhir list
+        prev->next = P->next;
     }
 
     delete P;
@@ -183,7 +181,6 @@ bool hapusDataCuaca(ListKota &L, string namaKota, string tanggal) {
     return true;
 }
 
-// Membersihkan seluruh memori Multi-Linked List sebelum program keluar
 void hapusSemuaData(ListKota &L) {
     adrKota P = L.first;
     while (P != nullptr) {
@@ -195,7 +192,6 @@ void hapusSemuaData(ListKota &L) {
     L.first = nullptr;
 }
 
-// Menampilkan daftar seluruh Kota (Parent) saja beserta jumlah catatan cuacanya
 void tampilkanDaftarKota(ListKota L) {
     if (L.first == nullptr) {
         cout << "\n[!] Daftar kota masih kosong.\n";
