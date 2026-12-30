@@ -3,7 +3,6 @@
 #include <iomanip>
 #include <limits>
 
-// Membersihkan sisa karakter di buffer input setelah penggunaan cin >>
 void bersihkanBuffer() {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -15,7 +14,7 @@ int bacaInt(string prompt) {
     while (true) {
         cout << prompt;
         if (cin >> nilai) {
-            bersihkanBuffer(); // Buang newline agar getline berikutnya aman
+            bersihkanBuffer();
             return nilai;
         }
         cout << "[!] Input tidak valid. Masukkan angka yang benar.\n";
@@ -29,7 +28,7 @@ float bacaFloat(string prompt) {
     while (true) {
         cout << prompt;
         if (cin >> nilai) {
-            bersihkanBuffer(); // Buang newline agar getline berikutnya aman
+            bersihkanBuffer();
             return nilai;
         }
         cout << "[!] Input tidak valid. Masukkan angka desimal yang benar.\n";
@@ -64,7 +63,6 @@ bool isFormatTanggalValid(string tgl) {
     return true;
 }
 
-// Memilih kondisi cuaca melalui menu angka agar konsisten
 string pilihKondisiCuaca() {
     while (true) {
         cout << "Pilih Kondisi Cuaca:\n";
@@ -83,31 +81,7 @@ string pilihKondisiCuaca() {
     }
 }
 
-// Mengisi data awal (dummy) otomatis saat program dimulai
-void initDummyData(ListKota &L) {
-    tambahKota(L, "Bandung", "Jawa Barat");
-    tambahDataCuaca(L, "Bandung", "2026-12-14", "Berawan", 23.5f, 78);
-    tambahDataCuaca(L, "Bandung", "2026-12-15", "Hujan", 20.0f, 90);
-    tambahDataCuaca(L, "Bandung", "2026-12-16", "Cerah", 25.2f, 68);
-    tambahDataCuaca(L, "Bandung", "2026-12-17", "Hujan", 21.4f, 88);
-    tambahDataCuaca(L, "Bandung", "2026-12-18", "Berawan", 24.0f, 75);
 
-    tambahKota(L, "Jakarta", "DKI Jakarta");
-    tambahDataCuaca(L, "Jakarta", "2026-12-14", "Cerah", 33.4f, 65);
-    tambahDataCuaca(L, "Jakarta", "2026-12-15", "Badai", 27.8f, 88);
-    tambahDataCuaca(L, "Jakarta", "2026-12-16", "Berawan", 31.0f, 72);
-    tambahDataCuaca(L, "Jakarta", "2026-12-17", "Cerah", 34.2f, 61);
-    tambahDataCuaca(L, "Jakarta", "2026-12-18", "Hujan", 29.1f, 84);
-
-    tambahKota(L, "Surabaya", "Jawa Timur");
-    tambahDataCuaca(L, "Surabaya", "2026-12-14", "Cerah", 35.1f, 60);
-    tambahDataCuaca(L, "Surabaya", "2026-12-15", "Cerah", 34.6f, 62);
-    tambahDataCuaca(L, "Surabaya", "2026-12-16", "Hujan", 28.4f, 85);
-    tambahDataCuaca(L, "Surabaya", "2026-12-17", "Berawan", 32.0f, 70);
-    tambahDataCuaca(L, "Surabaya", "2026-12-18", "Badai", 27.5f, 89);
-}
-
-// Submenu untuk fitur Analitik Cuaca (Menu 9)
 void menuAnalitikCuaca(ListKota L) {
     int subPilihan;
     do {
@@ -161,9 +135,26 @@ int main() {
     ListKota daftarKota;
     createList(daftarKota);
 
-    // Inisialisasi data dummy otomatis
-    initDummyData(daftarKota);
-    cout << "[INFO] Data awal (dummy) berhasil dimuat: 3 kota (Bandung, Jakarta, Surabaya), masing-masing 5 data cuaca.\n";
+    tambahKota(daftarKota, "Bandung", "Jawa Barat");
+    tambahDataCuaca(daftarKota, "Bandung", "2026-12-14", "Berawan", 23.5f, 78);
+    tambahDataCuaca(daftarKota, "Bandung", "2026-12-15", "Hujan", 20.0f, 90);
+    tambahDataCuaca(daftarKota, "Bandung", "2026-12-16", "Cerah", 25.2f, 68);
+    tambahDataCuaca(daftarKota, "Bandung", "2026-12-17", "Hujan", 21.4f, 88);
+    tambahDataCuaca(daftarKota, "Bandung", "2026-12-18", "Berawan", 24.0f, 75);
+
+    tambahKota(daftarKota, "Jakarta", "DKI Jakarta");
+    tambahDataCuaca(daftarKota, "Jakarta", "2026-12-14", "Cerah", 33.4f, 65);
+    tambahDataCuaca(daftarKota, "Jakarta", "2026-12-15", "Badai", 27.8f, 88);
+    tambahDataCuaca(daftarKota, "Jakarta", "2026-12-16", "Berawan", 31.0f, 72);
+    tambahDataCuaca(daftarKota, "Jakarta", "2026-12-17", "Cerah", 34.2f, 61);
+    tambahDataCuaca(daftarKota, "Jakarta", "2026-12-18", "Hujan", 29.1f, 84);
+
+    tambahKota(daftarKota, "Surabaya", "Jawa Timur");
+    tambahDataCuaca(daftarKota, "Surabaya", "2026-12-14", "Cerah", 35.1f, 60);
+    tambahDataCuaca(daftarKota, "Surabaya", "2026-12-15", "Cerah", 34.6f, 62);
+    tambahDataCuaca(daftarKota, "Surabaya", "2026-12-16", "Hujan", 28.4f, 85);
+    tambahDataCuaca(daftarKota, "Surabaya", "2026-12-17", "Berawan", 32.0f, 70);
+    tambahDataCuaca(daftarKota, "Surabaya", "2026-12-18", "Badai", 27.5f, 89);
 
     int pilihan;
     do {
